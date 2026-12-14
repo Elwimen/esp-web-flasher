@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 web flasher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+ --bg:light-dark(#f2f1ee,#121316);--raise:light-dark(#faf9f7,#18191d);--surf:light-dark(#e9e8e4,#1b1c21);
+ --ink:light-dark(#101014,#f2f1ee);--mut:light-dark(#1010149e,#f2f1ee9e);
+ --line:light-dark(#10101429,#f2f1ee1f);--lines:light-dark(#10101466,#f2f1ee55);
+ --acc:light-dark(#1659c4,#2d81ff);--hot:light-dark(#b3261e,#ff6b7d);--warn:light-dark(#fbeedd,#2a2117);
+ --ok:light-dark(#1d7a3a,#4cc27a);--amber:light-dark(#9a5a00,#e8a23a);
+ --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink);text-decoration-color:var(--lines);text-underline-offset:2px}a:hover{color:var(--acc)}
+.pad{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+main{max-width:calc(920px + 2 * max(5vw,16px));margin:0 auto;padding-block:8px 64px}
+section{border-top:1px solid var(--line);margin-top:40px;padding-top:40px;scroll-margin-top:64px}
+section:first-of-type{border-top:0;margin-top:0}
+.eb{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 14px}
+.eb b{color:var(--acc);font-weight:600}
+h1{font:700 clamp(40px,7vw,80px)/.95 Archivo,sans-serif;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 14px}
+h2{font:620 clamp(28px,4vw,40px)/1.05 Archivo,sans-serif;letter-spacing:-.03em;margin:0 0 8px}
+h3{font:620 20px/1.2 Archivo,sans-serif;letter-spacing:-.01em;margin:18px 0 6px}
+.lead{color:var(--mut);max-width:68ch}
+.lbl,.small,footer{font:500 11px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+code{font:13px/1.4 var(--mono);background:var(--surf);border:1px solid var(--line);padding:1px 4px}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding-block:2.5rem 1.5rem}
+.hero::before{content:"";position:absolute;left:-20%;right:-20%;top:-60%;height:220%;pointer-events:none;
+ background:repeating-radial-gradient(circle at 50% 50%,transparent 0 89px,var(--line) 89px 90px);
+ -webkit-mask-image:radial-gradient(circle,#000 15%,transparent 60%);mask-image:radial-gradient(circle,#000 15%,transparent 60%)}
+.hero>*{position:relative}
+.figs{display:flex;flex-wrap:wrap;border:1px solid var(--line);margin-top:22px;background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.fig{padding:12px 20px}.fig+.fig{border-left:1px solid var(--line)}
+.fig b{display:block;font:620 clamp(30px,4.5vw,46px)/1 Archivo,sans-serif;letter-spacing:-.03em}
+.fig span{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:920px;margin:0 auto;height:56px;display:flex;align-items:center;gap:22px}
+.bar .brand{font:700 15px Archivo,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin-right:auto}
+.bar nav{display:flex;gap:18px}
+.bar nav a{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-decoration:none}
+.bar nav a:hover{color:var(--ink)}
+@media(max-width:760px){.bar nav{display:none}}
+button{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;border-radius:0;background:transparent;color:var(--ink);border:1px solid var(--lines);padding:8px 14px;min-height:40px;cursor:pointer;margin:0 6px 6px 0}
+button:hover:not(:disabled){border-color:var(--ink)}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.pri:hover:not(:disabled){background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+select,input[type=text]{font:500 12px var(--mono);letter-spacing:.06em;color:var(--ink);background:var(--raise);border:1px solid var(--lines);border-radius:0;padding:8px 10px;min-height:40px}
+input[type=file]{font:500 12px var(--mono);color:var(--mut)}
+input[type=file]::file-selector-button{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;border-radius:0;background:transparent;color:var(--ink);border:1px solid var(--lines);padding:8px 14px;margin-right:10px;cursor:pointer}
+input[type=checkbox],input[type=radio]{appearance:none;width:20px;height:20px;margin:0;border:1.5px solid var(--lines);border-radius:0;display:inline-grid;place-content:center;cursor:pointer;background:var(--bg);flex:none;vertical-align:middle}
+input[type=checkbox]:checked,input[type=radio]:checked{background:var(--acc);border-color:var(--acc)}
+input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+input[type=radio]:checked::after{content:"";width:8px;height:8px;background:#fff}
+input:disabled{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{position:relative;background:var(--raise);border:1px solid var(--line);padding:14px 16px}
+.card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0}
+.row>label{display:flex;flex-direction:column;gap:4px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.row>label.inline{flex-direction:row;align-items:center;gap:10px}
+.note{background:var(--warn);border-left:2px solid #e8833a;padding:10px 14px;font-size:14px;color:var(--ink)}
+#chipInfo{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);padding:10px 12px;margin-top:6px}
+#chipInfo.on{color:var(--ink);border-color:var(--acc)}
+.tabs{display:flex;border:1px solid var(--line);width:max-content;margin-bottom:14px}
+.tabs label{display:flex;align-items:center;gap:8px;padding:8px 14px;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);cursor:pointer}
+.tabs label+label{border-left:1px solid var(--line)}
+.tabs input{display:none}
+.tabs label:has(input:checked){background:var(--ink);color:var(--bg)}
+#catalog{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){#catalog{grid-template-columns:1fr}}
+.fw{position:relative;display:flex;gap:12px;align-items:flex-start;padding:14px 14px 12px;background:var(--raise);border:1px solid var(--line);cursor:pointer}
+.fw::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:var(--line)}
+.fw:hover:not(.mismatch){border-color:var(--lines)}
+.fw:has(input:checked){border-color:var(--acc)}
+.fw:has(input:checked)::before{background:var(--acc)}
+.fw.mismatch{opacity:.38;cursor:default}
+.fw b{font:620 18px/1.2 Archivo,sans-serif;letter-spacing:-.01em;display:block;margin-bottom:4px}
+.fw .chip{display:inline-block;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:1px 6px;color:var(--acc);margin:0 0 6px}
+.fw .board{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.fw .desc{font-size:14px;line-height:1.5;margin-top:6px;color:var(--ink)}
+.fw .desc a{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-left:6px}
+.fw .desc a::after{content:" \2197"}
+progress{-webkit-appearance:none;appearance:none;width:100%;height:6px;border:1px solid var(--line);background:var(--surf);margin-top:12px}
+progress::-webkit-progress-bar{background:var(--surf)}
+progress::-webkit-progress-value{background:var(--acc)}
+progress::-moz-progress-bar{background:var(--acc)}
+#log,#monitorOut{white-space:pre-wrap;font:12.5px/1.5 var(--mono);background:var(--surf);border:1px solid var(--line);padding:10px 12px;overflow:auto;color:var(--ink)}
+#log{height:240px}#monitorOut{height:280px;margin-top:10px}
+#log .ok{color:var(--ok)}#log .warn{color:var(--amber)}#log .err{color:var(--hot)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;line-height:1.9}
+footer a{color:var(--mut)}footer a:hover{color:var(--acc)}
+.rail{position:fixed;right:0;top:0;bottom:0;width:44px;z-index:4;pointer-events:none;border-left:1px solid var(--line)}
+.ticks{position:absolute;inset:60px 0 24px}
+.ticks i{position:absolute;right:0;height:1px;width:7px;background:var(--lines)}
+.ticks i.l{width:14px;background:var(--mut)}
+.ticks i.s{width:44px;background:var(--acc);opacity:.45}
+.ticks b{position:absolute;right:18px;transform:translateY(-50%);font:500 9px var(--mono);color:var(--mut)}
+.mark{position:absolute;right:0;width:60px;height:1px;background:var(--acc)}
+.mark span{position:absolute;right:4px;bottom:3px;font:600 10px var(--mono);color:var(--acc);background:var(--bg);padding:0 2px}
+.toc{position:fixed;right:60px;bottom:24px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.toc a{display:flex;gap:8px;align-items:baseline;font:620 13px/1.25 Archivo,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--mut);text-decoration:none}
+.toc a small{font:500 10px var(--mono);letter-spacing:.06em}
+.toc a.on{font-size:20px;color:var(--ink)}.toc a.on small{color:var(--acc)}
+@media(max-width:1399px){.toc{display:none}}
+@media(max-width:1023px){.rail{display:none}}
+</style>
+</head>
+<body>
+<div class="bar pad"><div class="in">
+  <span class="brand">ESP32 flasher</span>
+  <nav><a href="#connect-s">Connect</a><a href="#firmware-s">Firmware</a><a href="#flash-s">Flash</a><a href="#log-s">Log</a><a href="#monitor-s">Monitor</a></nav>
+  <button id="theme" type="button" style="margin:0;min-height:32px;padding:4px 10px">Light</button>
+</div></div>
+
+<header class="hero pad"><div style="max-width:920px;margin:0 auto">
+  <p class="eb"><b>00</b> / Web Serial · esptool-js</p>
+  <h1>ESP32 web<br>flasher</h1>
+  <p class="lead">Flash, back up and monitor ESP32-family boards straight from the browser. Works with boards whose flasher stub fails, using the chip's ROM loader instead.</p>
+  <div class="figs">
+    <div class="fig"><b id="figCount">–</b><span>catalog images</span></div>
+    <div class="fig"><b>ROM</b><span>no-stub mode</span></div>
+    <div class="fig"><b>MD5</b><span>verified writes</span></div>
+  </div>
+</div></header>
+
+<main class="pad">
+  <section id="connect-s">
+    <p class="eb"><b>01</b> / Connect</p>
+    <h2>Connect a board</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="row">
+          <label>Mode <select id="mode">
+            <option value="stub">stub — fast, default</option>
+            <option value="rom">ROM — no stub</option>
+          </select></label>
+          <label>Baud <select id="baud">
+            <option>115200</option><option>230400</option><option>460800</option><option selected>921600</option>
+          </select></label>
+        </div>
+        <div class="row">
+          <label>Before <select id="before">
+            <option value="default_reset">auto-reset into bootloader</option>
+            <option value="no_reset">already in bootloader</option>
+          </select></label>
+        </div>
+        <div class="row">
+          <button id="connect" class="pri">Connect</button>
+          <button id="disconnect">Disconnect</button>
+        </div>
+        <div id="chipInfo">not connected</div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:4px">When to use what</h3>
+        <p class="small" style="margin:0 0 8px">ROM mode — when the stub crashes, e.g. the CircuitMess Bit's USB-Serial/JTAG. Baud does not matter on native USB.</p>
+        <p class="small" style="margin:0 0 8px">Already in bootloader — boards without auto-reset (ESP32-CAM on a plain adapter): hold BOOT / IO0, tap RST, then connect.</p>
+        <p class="small" style="margin:0">Browsers — desktop Chrome, Edge or Opera. Linux: your user needs access to <code>/dev/ttyACM*</code> / <code>ttyUSB*</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="firmware-s">
+    <p class="eb"><b>02</b> / Firmware</p>
+    <h2>Choose an image</h2>
+    <div class="tabs">
+      <label><input type="radio" name="src" id="tabCatalog" checked>Catalog</label>
+      <label><input type="radio" name="src" id="tabCustom">My own .bin</label>
+    </div>
+    <div id="catalogPane">
+      <div id="catalog"></div>
+      <p class="small">Entries that do not match the connected chip are dimmed. Add a project: one entry in
+        <a href="https://github.com/Elwimen/esp-web-flasher/blob/main/firmware.json">firmware.json</a>.</p>
+    </div>
+    <div id="customPane" class="card" hidden>
+      <div class="row">
+        <input type="file" id="customFile" accept=".bin,application/octet-stream">
+        <label>Offset <input type="text" id="customOffset" value="0x0" size="9"></label>
+      </div>
+      <p class="small" style="margin:6px 0 0">Merged image (bootloader + partitions + app): <code>0x0</code> — on the original ESP32 the merged image starts with 0x1000 of padding. App only: <code>0x10000</code>.</p>
+    </div>
+  </section>
+
+  <section id="flash-s">
+    <p class="eb"><b>03</b> / Flash &amp; back up</p>
+    <h2>Write it</h2>
+    <div class="grid">
+      <div class="card">
+        <h3 style="margin-top:4px">Flash</h3>
+        <div class="row"><label class="inline"><input type="checkbox" id="eraseAll">Erase whole flash first (stub)</label></div>
+        <div class="row">
+          <label>After <select id="after">
+            <option value="hard_reset">hard reset (RTS)</option>
+            <option value="watchdog" id="afterWatchdog">watchdog reset (ESP32-S3)</option>
+            <option value="none">stay in bootloader</option>
+          </select></label>
+        </div>
+        <div class="row"><button id="flash" class="pri">Flash</button></div>
+        <p class="small" style="margin:0">Writes, then verifies every part by MD5.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:4px">Back up</h3>
+        <div class="row">
+          <label>Size <select id="backupSize">
+            <option value="auto">detected flash size</option><option value="2">2 MB</option><option value="4">4 MB</option>
+            <option value="8">8 MB</option><option value="16">16 MB</option>
+          </select></label>
+        </div>
+        <div class="row"><button id="backup">Read flash to file</button></div>
+        <p class="small" style="margin:0">ROM mode reads 64 bytes per command — slow for big chips.</p>
+      </div>
+    </div>
+    <progress id="progress" value="0" max="100" hidden></progress>
+    <div id="progressLabel" class="small"></div>
+  </section>
+
+  <section id="log-s">
+    <p class="eb"><b>04</b> / Log</p>
+    <div id="log"></div>
+  </section>
+
+  <section id="monitor-s">
+    <p class="eb"><b>05</b> / Serial monitor</p>
+    <h2>Watch the output</h2>
+    <div class="row">
+      <label>Baud <select id="monitorBaud"><option>115200</option><option>9600</option><option>460800</option><option>921600</option></select></label>
+      <div style="align-self:flex-end"><button id="monitorOpen">Open</button><button id="monitorClose">Close</button><button id="monitorReset">Reset board</button></div>
+    </div>
+    <p class="small" style="margin:0">Opens without toggling reset. Disconnect the flasher first.</p>
+    <div id="monitorOut"></div>
+  </section>
+
+  <footer>
+    Source <a href="https://github.com/Elwimen/esp-web-flasher">github.com/Elwimen/esp-web-flasher</a> (MIT) ·
+    flashing by <a href="https://github.com/espressif/esptool-js">esptool-js</a> 0.7.1 (Apache-2.0) with ROM-mode fixes ·
+    nothing is uploaded: images come from your disk or each project's GitHub Pages
+  </footer>
+</main>
+
+<aside class="rail" aria-hidden="true"><div class="ticks" id="ticks"></div><div class="mark" id="mark"><span id="markv">0%</span></div></aside>
+<nav class="toc" id="toc" aria-label="Sections"></nav>
+
+<script>
+// theme toggle (dark default, persisted)
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme");
+  const set = (t) => { root.dataset.theme = t; btn.textContent = t === "dark" ? "Light" : "Dark"; try { localStorage.setItem("flasher-theme", t); } catch (_) {} };
+  let t = "dark"; try { t = localStorage.getItem("flasher-theme") || "dark"; } catch (_) {}
+  set(t);
+  btn.onclick = () => set(root.dataset.theme === "dark" ? "light" : "dark");
+})();
+// scroll ruler + section list
+(() => {
+  const SECS = [["connect-s", "Connect"], ["firmware-s", "Firmware"], ["flash-s", "Flash"], ["log-s", "Log"], ["monitor-s", "Monitor"]]
+    .map(([id, n]) => ({ id, n, el: document.getElementById(id) }));
+  const ticksEl = document.getElementById("ticks"), mark = document.getElementById("mark"), markv = document.getElementById("markv"), toc = document.getElementById("toc");
+  toc.innerHTML = SECS.map((s, i) => `<a href="#${s.id}" data-t="${s.id}"><small>0${i + 1}</small>${s.n}</a>`).join("");
+  let tk = ""; for (let i = 0; i <= 50; i++) { const p = i * 2; tk += `<i class="${i % 5 ? "" : "l"}" style="top:${p}%"></i>${i % 5 ? "" : `<b style="top:${p}%">${p}</b>`}`; }
+  const maxS = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const layoutRail = () => { const m = maxS(); ticksEl.innerHTML = tk + SECS.map((s) => `<i class="s" style="top:${Math.min(100, Math.max(0, (s.el.offsetTop - 64) / m * 100))}%"></i>`).join(""); };
+  const onScroll = () => {
+    const f = Math.min(1, Math.max(0, scrollY / maxS()));
+    mark.style.top = `calc(60px + ${f} * (100% - 84px))`; markv.textContent = Math.round(f * 100) + "%";
+    let cur = SECS[0].id; SECS.forEach((s) => { if (s.el.getBoundingClientRect().top <= 120) cur = s.id; }); if (f >= .995) cur = SECS.at(-1).id;
+    toc.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.t === cur));
+  };
+  const relay = () => { layoutRail(); onScroll(); };
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", relay);
+  new ResizeObserver(relay).observe(document.querySelector("main")); relay();
+})();
+// small UI glue for app.js state
+new MutationObserver(() => {
+  const ci = document.getElementById("chipInfo");
+  ci.classList.toggle("on", ci.textContent !== "not connected");
+}).observe(document.getElementById("chipInfo"), { childList: true, characterData: true, subtree: true });
+new MutationObserver(() => {
+  document.getElementById("figCount").textContent = document.querySelectorAll("#catalog .fw").length || "–";
+}).observe(document.getElementById("catalog"), { childList: true });
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
