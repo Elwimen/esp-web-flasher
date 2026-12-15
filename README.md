@@ -17,27 +17,42 @@ Built on a vendored [esptool-js](https://github.com/espressif/esptool-js) 0.7.1 
 
 ## Add your project
 
-Publish a merged image (bootloader + partitions + app, starting at offset 0) somewhere that sends `Access-Control-Allow-Origin` — GitHub Pages does — and add an entry:
+The catalog is assembled automatically. [`tools/build_catalog.py`](tools/build_catalog.py) runs every hour (and on demand: Actions → *Update catalog* → Run workflow). It looks up every repository that
+
+1. belongs to an owner listed in [`sources.json`](sources.json) and carries the GitHub topic **`esp-web-flasher`**, and
+2. publishes **`flasher.json`** at the root of its GitHub Pages site, next to its images.
+
+It validates the entries and commits `firmware.json` when something changed. A project whose manifest is temporarily unreachable keeps its previous entries.
+
+`flasher.json` holds this project's entries:
 
 ```json
 {
-  "id": "my-project",
-  "name": "My project",
-  "board": "Board name",
-  "chip": "ESP32-S3",
-  "description": "One line.",
-  "project": "https://github.com/me/my-project",
-  "parts": [{ "url": "https://me.github.io/my-project/firmware/my-project.bin", "offset": 0 }],
-  "rom": false,
-  "before": "default_reset",
-  "after": "hard_reset",
-  "notes": "Shown when the entry is selected."
+  "firmware": [
+    {
+      "id": "my-project",
+      "name": "My project",
+      "board": "Board name",
+      "chip": "ESP32-S3",
+      "description": "One line.",
+      "project": "https://github.com/me/my-project",
+      "parts": [{ "url": "https://me.github.io/my-project/firmware/my-project.bin", "offset": 0 }],
+      "rom": false,
+      "before": "default_reset",
+      "after": "hard_reset",
+      "notes": "Shown when the entry is selected."
+    }
+  ]
 }
 ```
 
-`chip` must match esptool-js names (`ESP32`, `ESP32-S2`, `ESP32-S3`, `ESP32-C3`, …). `rom: true` selects ROM mode, `after` is `hard_reset`, `watchdog` or `none`, `before` is `default_reset` or `no_reset`. An image can also be split into several `parts`.
+- Images must be merged (bootloader + partitions + app at offset 0) or split into several `parts`, and must be served from the project's own Pages site (`https://<owner>.github.io/<repo>/…`). Pages sends `Access-Control-Allow-Origin`, which the browser needs.
+- `id` must be unique across the catalog. `chip` must match esptool-js names (`ESP32`, `ESP32-S2`, `ESP32-S3`, `ESP32-C3`, …).
+- `rom: true` selects ROM mode. `after` is `hard_reset`, `watchdog` or `none`. `before` is `default_reset` or `no_reset`.
 
-Projects in the catalog: [bit-fractal-explorer](https://github.com/Elwimen/bit-fractal-explorer), [bit-spectrum](https://github.com/Elwimen/bit-spectrum), [bit-camera](https://github.com/Elwimen/bit-camera), and upstream [ESP-SDR](https://github.com/ESPARGOS/esp-sdr) built from the bit-spectrum fork.
+Then add the topic (`gh repo edit --add-topic esp-web-flasher`). The entry appears within the hour.
+
+Projects in the catalog now: [bit-fractal-explorer](https://github.com/Elwimen/bit-fractal-explorer), [bit-spectrum](https://github.com/Elwimen/bit-spectrum), [bit-camera](https://github.com/Elwimen/bit-camera), and upstream [ESP-SDR](https://github.com/ESPARGOS/esp-sdr) built from the bit-spectrum fork.
 
 ## License
 

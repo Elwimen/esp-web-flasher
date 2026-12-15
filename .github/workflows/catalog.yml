@@ -1,0 +1,39 @@
+# Rebuilds firmware.json from the flasher.json manifests of every repository with the
+# "esp-web-flasher" topic (owners in sources.json), and commits it when it changed.
+name: Update catalog
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [catalog]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build firmware.json
+        run: python3 tools/build_catalog.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit if changed
+        run: |
+          git diff --quiet -- firmware.json && { echo "no change"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Catalog: update from project manifests" -- firmware.json
+          git push
+          # pushes made with the workflow token may not start a Pages build by themselves
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || true
+        env:
+          GH_TOKEN: ${{ github.token }}
