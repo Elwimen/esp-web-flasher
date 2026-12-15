@@ -89,6 +89,253 @@
       "rom": false,
       "after": "hard_reset",
       "source": "Elwimen/bit-spectrum"
+    },
+    {
+      "id": "lidl-weather-tlora-t3s3-v1",
+      "name": "Lidl TRONIC weather receiver (ESPHome)",
+      "board": "LilyGO T3-S3 (SX1262)",
+      "chip": "ESP32-S3",
+      "description": "433 MHz Emax/Lidl HG11911 weather station to Home Assistant via the SX126x radio, OLED pages, web UI.",
+      "project": "https://github.com/Elwimen/lidl-tronic-weather-esphome",
+      "parts": [
+        {
+          "url": "https://elwimen.github.io/lidl-tronic-weather-esphome/firmware/tlora-t3s3-v1.bin",
+          "offset": 0
+        }
+      ],
+      "rom": false,
+      "before": "default_reset",
+      "after": "watchdog",
+      "notes": "After flashing, join the WiFi 'weather-station-xxxxxx' (no password) and pick your WiFi; then open http://weather-station-xxxxxx.local/ and set Station id from 'Stations heard'. 433 MHz boards receive best; 868/915 MHz boards work at shorter range.",
+      "source": "Elwimen/lidl-tronic-weather-esphome"
+    },
+    {
+      "id": "lidl-weather-heltec-v3",
+      "name": "Lidl TRONIC weather receiver (ESPHome)",
+      "board": "Heltec WiFi LoRa 32 V3",
+      "chip": "ESP32-S3",
+      "description": "433 MHz Emax/Lidl HG11911 weather station to Home Assistant via the SX126x radio, OLED pages, web UI.",
+      "project": "https://github.com/Elwimen/lidl-tronic-weather-esphome",
+      "parts": [
+        {
+          "url": "https://elwimen.github.io/lidl-tronic-weather-esphome/firmware/heltec-v3.bin",
+          "offset": 0
+        }
+      ],
+      "rom": false,
+      "before": "default_reset",
+      "after": "hard_reset",
+      "notes": "After flashing, join the WiFi 'weather-station-xxxxxx' (no password) and pick your WiFi; then open http://weather-station-xxxxxx.local/ and set Station id from 'Stations heard'. 433 MHz boards receive best; 868/915 MHz boards work at shorter range. Not yet tested on this board: please report if it receives.",
+      "source": "Elwimen/lidl-tronic-weather-esphome"
+    },
+    {
+      "id": "lidl-weather-heltec-v4",
+      "name": "Lidl TRONIC weather receiver (ESPHome)",
+      "board": "Heltec WiFi LoRa 32 V4",
+      "chip": "ESP32-S3",
+      "description": "433 MHz Emax/Lidl HG11911 weather station to Home Assistant via the SX126x radio, OLED pages, web UI.",
+      "project": "https://github.com/Elwimen/lidl-tronic-weather-esphome",
+      "parts": [
+        {
+          "url": "https://elwimen.github.io/lidl-tronic-weather-esphome/firmware/heltec-v4.bin",
+          "offset": 0
+        }
+      ],
+      "rom": false,
+      "before": "default_reset",
+      "after": "watchdog",
+      "notes": "After flashing, join the WiFi 'weather-station-xxxxxx' (no password) and pick your WiFi; then open http://weather-station-xxxxxx.local/ and set Station id from 'Stations heard'. 433 MHz boards receive best; 868/915 MHz boards work at shorter range. Not yet tested on this board: please report if it receives.",
+      "source": "Elwimen/lidl-tronic-weather-esphome"
+    },
+    {
+      "id": "lidl-weather-heltec-v2_1",
+      "name": "Lidl TRONIC weather receiver (ESPHome)",
+      "board": "Heltec WiFi LoRa 32 V2.1 (SX1276)",
+      "chip": "ESP32",
+      "description": "433 MHz Emax/Lidl HG11911 weather station to Home Assistant via the SX127x radio, OLED pages, web UI.",
+      "project": "https://github.com/Elwimen/lidl-tronic-weather-esphome",
+      "parts": [
+        {
+          "url": "https://elwimen.github.io/lidl-tronic-weather-esphome/firmware/heltec-v2_1.bin",
+          "offset": 0
+        }
+      ],
+      "rom": false,
+      "before": "default_reset",
+      "after": "hard_reset",
+      "notes": "After flashing, join the WiFi 'weather-station-xxxxxx' (no password) and pick your WiFi; then open http://weather-station-xxxxxx.local/ and set Station id from 'Stations heard'. 433 MHz boards receive best; 868/915 MHz boards work at shorter range. Not yet tested on this board: please report if it receives.",
+      "source": "Elwimen/lidl-tronic-weather-esphome"
+    },
+    {
+      "id": "lidl-weather-heltec-wsl-v3",
+      "name": "Lidl TRONIC weather receiver (ESPHome)",
+      "board": "Heltec Wireless Stick Lite V3",
+      "chip": "ESP32-S3",
+      "description": "433 MHz Emax/Lidl HG11911 weather station to Home Assistant via the SX126x radio, OLED pages, web UI.",
+      "project": "https://github.com/Elwimen/lidl-tronic-weather-esphome",
+      "parts": [
+        {
+          "url": "https://elwimen.github.io/lidl-tronic-weather-esphome/firmware/heltec-wsl-v3.bin",
+          "offset": 0
+        }
+      ],
+      "rom": false,
+      "before": "default_reset",
+      "after": "hard_reset",
+      "notes": "After flashing, join the WiFi 'weather-station-xxxxxx' (no password) and pick your WiFi; then open http://weather-station-xxxxxx.local/ and set Station id from 'Stations heard'. 433 MHz boards receive best; 868/915 MHz boards work at shorter range. Not yet tested on this board: please report if it receives.",
+      "source": "Elwimen/lidl-tronic-weather-esphome"
+    },
+    {
+      "id": "lidl-weather-heltec-wireless-tracker",
+      "name": "Lidl TRONIC weather receiver (ESPHome)",
+      "board": "Heltec Wireless Tracker V1.1",
+      "chip": "ESP32-S3",
+      "description": "433 MHz Emax/Lidl HG11911 weather station to Home Assistant via the SX126x radio, web UI.",
+      "project": "https://github.com/Elwimen/lidl-tronic-weather-esphome",
+      "parts": [
+        {
+          "url": "https://elwimen.github.io/lidl-tronic-weather-esphome/firmware/heltec-wireless-tracker.bin",
+          "offset": 0
+        }
+      ],
+      "rom": false,
+      "before": "default_reset",
+      "after": "watchdog",
+      "notes": "After flashing, join the WiFi 'weather-station-xxxxxx' (no password) and pick your WiFi; then open http://weather-station-xxxxxx.local/ and set Station id from 'Stations heard'. 433 MHz boards receive best; 868/915 MHz boards work at shorter range. Not yet tested on this board: please report if it receives.",
+      "source": "Elwimen/lidl-tronic-weather-esphome"
+    },
+    {
+      "id": "lidl-weather-tbeam",
+      "name": "Lidl TRONIC weather receiver (ESPHome)",
+      "board": "LilyGO T-Beam (SX1262)",
+      "chip": "ESP32",
+      "description": "433 MHz Emax/Lidl HG11911 weather station to Home Assistant via the SX126x radio, OLED pages, web UI.",
+      "project": "https://github.com/Elwimen/lidl-tronic-weather-esphome",
+      "parts": [
+        {
+          "url": "https://elwimen.github.io/lidl-tronic-weather-esphome/firmware/tbeam.bin",
+          "offset": 0
+        }
+      ],
+      "rom": false,
+      "before": "default_reset",
+      "after": "hard_reset",
+      "notes": "After flashing, join the WiFi 'weather-station-xxxxxx' (no password) and pick your WiFi; then open http://weather-station-xxxxxx.local/ and set Station id from 'Stations heard'. 433 MHz boards receive best; 868/915 MHz boards work at shorter range. Not yet tested on this board: please report if it receives.",
+      "source": "Elwimen/lidl-tronic-weather-esphome"
+    },
+    {
+      "id": "lidl-weather-tbeam-sx127x",
+      "name": "Lidl TRONIC weather receiver (ESPHome)",
+      "board": "LilyGO T-Beam (SX1276)",
+      "chip": "ESP32",
+      "description": "433 MHz Emax/Lidl HG11911 weather station to Home Assistant via the SX127x radio, OLED pages, web UI.",
+      "project": "https://github.com/Elwimen/lidl-tronic-weather-esphome",
+      "parts": [
+        {
+          "url": "https://elwimen.github.io/lidl-tronic-weather-esphome/firmware/tbeam-sx127x.bin",
+          "offset": 0
+        }
+      ],
+      "rom": false,
+      "before": "default_reset",
+      "after": "hard_reset",
+      "notes": "After flashing, join the WiFi 'weather-station-xxxxxx' (no password) and pick your WiFi; then open http://weather-station-xxxxxx.local/ and set Station id from 'Stations heard'. 433 MHz boards receive best; 868/915 MHz boards work at shorter range. Not yet tested on this board: please report if it receives.",
+      "source": "Elwimen/lidl-tronic-weather-esphome"
+    },
+    {
+      "id": "lidl-weather-tbeam-s3-core",
+      "name": "Lidl TRONIC weather receiver (ESPHome)",
+      "board": "LilyGO T-Beam Supreme (S3)",
+      "chip": "ESP32-S3",
+      "description": "433 MHz Emax/Lidl HG11911 weather station to Home Assistant via the SX126x radio, OLED pages, web UI.",
+      "project": "https://github.com/Elwimen/lidl-tronic-weather-esphome",
+      "parts": [
+        {
+          "url": "https://elwimen.github.io/lidl-tronic-weather-esphome/firmware/tbeam-s3-core.bin",
+          "offset": 0
+        }
+      ],
+      "rom": false,
+      "before": "default_reset",
+      "after": "watchdog",
+      "notes": "After flashing, join the WiFi 'weather-station-xxxxxx' (no password) and pick your WiFi; then open http://weather-station-xxxxxx.local/ and set Station id from 'Stations heard'. 433 MHz boards receive best; 868/915 MHz boards work at shorter range. Not yet tested on this board: please report if it receives.",
+      "source": "Elwimen/lidl-tronic-weather-esphome"
+    },
+    {
+      "id": "lidl-weather-tlora-v2-1-1_6",
+      "name": "Lidl TRONIC weather receiver (ESPHome)",
+      "board": "LilyGO T-LoRa V2.1-1.6 (SX1276)",
+      "chip": "ESP32",
+      "description": "433 MHz Emax/Lidl HG11911 weather station to Home Assistant via the SX127x radio, OLED pages, web UI.",
+      "project": "https://github.com/Elwimen/lidl-tronic-weather-esphome",
+      "parts": [
+        {
+          "url": "https://elwimen.github.io/lidl-tronic-weather-esphome/firmware/tlora-v2-1-1_6.bin",
+          "offset": 0
+        }
+      ],
+      "rom": false,
+      "before": "default_reset",
+      "after": "hard_reset",
+      "notes": "After flashing, join the WiFi 'weather-station-xxxxxx' (no password) and pick your WiFi; then open http://weather-station-xxxxxx.local/ and set Station id from 'Stations heard'. 433 MHz boards receive best; 868/915 MHz boards work at shorter range. Not yet tested on this board: please report if it receives.",
+      "source": "Elwimen/lidl-tronic-weather-esphome"
+    },
+    {
+      "id": "lidl-weather-station-g2",
+      "name": "Lidl TRONIC weather receiver (ESPHome)",
+      "board": "B&Q Station G2",
+      "chip": "ESP32-S3",
+      "description": "433 MHz Emax/Lidl HG11911 weather station to Home Assistant via the SX126x radio, OLED pages, web UI.",
+      "project": "https://github.com/Elwimen/lidl-tronic-weather-esphome",
+      "parts": [
+        {
+          "url": "https://elwimen.github.io/lidl-tronic-weather-esphome/firmware/station-g2.bin",
+          "offset": 0
+        }
+      ],
+      "rom": false,
+      "before": "default_reset",
+      "after": "watchdog",
+      "notes": "After flashing, join the WiFi 'weather-station-xxxxxx' (no password) and pick your WiFi; then open http://weather-station-xxxxxx.local/ and set Station id from 'Stations heard'. 433 MHz boards receive best; 868/915 MHz boards work at shorter range. Not yet tested on this board: please report if it receives.",
+      "source": "Elwimen/lidl-tronic-weather-esphome"
+    },
+    {
+      "id": "lidl-weather-rak3312",
+      "name": "Lidl TRONIC weather receiver (ESPHome)",
+      "board": "RAK3312 (WisBlock ESP32-S3)",
+      "chip": "ESP32-S3",
+      "description": "433 MHz Emax/Lidl HG11911 weather station to Home Assistant via the SX126x radio, OLED pages, web UI.",
+      "project": "https://github.com/Elwimen/lidl-tronic-weather-esphome",
+      "parts": [
+        {
+          "url": "https://elwimen.github.io/lidl-tronic-weather-esphome/firmware/rak3312.bin",
+          "offset": 0
+        }
+      ],
+      "rom": false,
+      "before": "default_reset",
+      "after": "watchdog",
+      "notes": "After flashing, join the WiFi 'weather-station-xxxxxx' (no password) and pick your WiFi; then open http://weather-station-xxxxxx.local/ and set Station id from 'Stations heard'. 433 MHz boards receive best; 868/915 MHz boards work at shorter range. Not yet tested on this board: please report if it receives.",
+      "source": "Elwimen/lidl-tronic-weather-esphome"
+    },
+    {
+      "id": "lidl-weather-seeed-xiao-s3",
+      "name": "Lidl TRONIC weather receiver (ESPHome)",
+      "board": "Seeed XIAO ESP32-S3 + Wio-SX1262",
+      "chip": "ESP32-S3",
+      "description": "433 MHz Emax/Lidl HG11911 weather station to Home Assistant via the SX126x radio, OLED pages, web UI.",
+      "project": "https://github.com/Elwimen/lidl-tronic-weather-esphome",
+      "parts": [
+        {
+          "url": "https://elwimen.github.io/lidl-tronic-weather-esphome/firmware/seeed-xiao-s3.bin",
+          "offset": 0
+        }
+      ],
+      "rom": false,
+      "before": "default_reset",
+      "after": "watchdog",
+      "notes": "After flashing, join the WiFi 'weather-station-xxxxxx' (no password) and pick your WiFi; then open http://weather-station-xxxxxx.local/ and set Station id from 'Stations heard'. 433 MHz boards receive best; 868/915 MHz boards work at shorter range. Not yet tested on this board: please report if it receives.",
+      "source": "Elwimen/lidl-tronic-weather-esphome"
     }
   ]
 }
