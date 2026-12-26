@@ -323,7 +323,7 @@
       "name": "Lidl TRONIC weather receiver (ESPHome)",
       "board": "Seeed XIAO ESP32-S3 + Wio-SX1262",
       "chip": "ESP32-S3",
-      "description": "433 MHz Emax/Lidl HG11911 weather station to Home Assistant via the SX126x radio, OLED pages, web UI.",
+      "description": "433 MHz Emax/Lidl HG11911 weather station to Home Assistant via the SX126x radio, web UI.",
       "project": "https://github.com/Elwimen/lidl-tronic-weather-esphome",
       "parts": [
         {
@@ -334,7 +334,7 @@
       "rom": false,
       "before": "default_reset",
       "after": "watchdog",
-      "notes": "After flashing, join the WiFi 'weather-station-xxxxxx' (no password) and pick your WiFi; then open http://weather-station-xxxxxx.local/ and set Station id from 'Stations heard'. 433 MHz boards receive best; 868/915 MHz boards work at shorter range. Not yet tested on this board: please report if it receives.",
+      "notes": "After flashing, join the WiFi 'weather-station-xxxxxx' (no password) and pick your WiFi; then open http://weather-station-xxxxxx.local/ and set Station id from 'Stations heard'. 433 MHz boards receive best; 868/915 MHz boards work at shorter range.",
       "source": "Elwimen/lidl-tronic-weather-esphome"
     }
   ]
